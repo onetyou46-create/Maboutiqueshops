@@ -1,0 +1,95 @@
+### Récupérer tous les matériels
+GET http://127.0.0.1:8000/api/materials
+Accept: application/json
+
+###
+
+### Créer un nouveau matériel
+POST http://127.0.0.1:8000/api/materials
+Content-Type: application/json
+Accept: application/json
+
+{
+    "name": "Table ronde",
+    "description": "Table ronde de 8 places",
+    "price": 2500,
+    "stock": 30,
+    "image": null
+}
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use App\Models\Material;
+use Illuminate\Http\Request;
+use App\Http\Requests\UpdateMaterialRequest;
+
+class MaterialController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        return Material::all();
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+public function store(Request $request)
+{
+    $validated = $request->validate([
+        'name' => 'required|string|max:255',
+        'description' => 'nullable|string',
+        'price' => 'required|numeric|min:0',
+        'stock' => 'required|integer|min:0',
+        'image' => 'nullable|string',
+    ]);
+
+    $material = Material::create($validated);
+
+    return response()->json($material, 201);
+}
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(UpdateMaterialRequest $request, string $id)
+{
+    $material = Material::findOrFail($id);
+
+    $material->update($request->validated());
+
+    return response()->json($material);
+}
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        //
+    }
+}
+### Modifier un matériel
+PUT http://127.0.0.1:8000/api/materials/1
+Content-Type: application/json
+Accept: application/json
+
+{
+    "name": "Chaise VIP",
+    "price": 750,
+    "stock": 180
+}
+### Liste des réservations
+GET http://127.0.0.1:8000/api/reservations
+Accept: application/json

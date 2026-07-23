@@ -1,0 +1,42 @@
+### Liste des matériels
+GET http://127.0.0.1:8000/api/materials
+Accept: application/json
+
+###
+
+### Créer une réservation
+POST http://127.0.0.1:8000/api/reservations
+Content-Type: application/json
+Accept: application/json
+
+{
+    "user_id": 1,
+    "event_date": "2026-08-15",
+    "event_type": "Anniversaire",
+    "location": "Porto-Novo",
+    "status": "pending"
+}
+
+###
+
+### Liste des réservations
+GET http://127.0.0.1:8000/api/reservations
+Accept: application/json
+### Créer réservation avec matériels
+POST http://127.0.0.1:8000/api/reservations
+Content-Type: application/json
+Accept: application/json
+
+{
+    "user_id": 1,
+    "event_date": "2026-09-10",
+    "event_type": "Mariage",
+    "location": "Cotonou",
+    "status": "pending",
+    "materials": [
+        {
+            "id": 1,
+            "quantity": 10
+        }
+    ]
+}
